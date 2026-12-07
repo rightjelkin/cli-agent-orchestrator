@@ -12,9 +12,15 @@ The CLI needs Python 3.13 or later. CAO runs it as a separate process.
 The commands below use the tested CLI interface from version 2.6.1.
 
 ```bash
-uv tool install --python 3.13 gigachat-cli==2.6.1
+uv tool install --python 3.13 --with 'textual==6.2.0' 'gigachat-cli==2.6.1'
 gigachat --help
 ```
+
+The Textual pin matches the [GigaChat-Cli lockfile](https://github.com/THEChrismoth/GigaChat-Cli/blob/acb45e1/uv.lock#L595-L596).
+GigaChat-Cli 2.6.1 starts its interactive UI with the `textual-ansi` theme,
+which is unavailable in Textual 8.2.8. For an existing installation with that
+error, repeat the install command with `--force`. CAO calls the JSON interface,
+which bypasses the interactive UI.
 
 From this CAO checkout, install the terminal bridge dependency.
 
