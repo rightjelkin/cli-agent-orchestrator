@@ -9,7 +9,7 @@ Code citations in this entry were checked against commit `5a417bb55c4c32a1c7cc02
 
 ## What exists
 
-- **`ProviderType`** (`models/provider.py:4-21`): 13 real providers and `mock_cli`.
+- **`ProviderType`** (`models/provider.py:4-21`): 14 real providers and `mock_cli`.
   Each has one class under `src/cli_agent_orchestrator/providers/`.
 - **Statuses** a provider reports: `IDLE`, `PROCESSING`, `COMPLETED`,
   `WAITING_USER_ANSWER`, `ERROR`. A detector can also return `UNKNOWN`, which means "no
@@ -22,6 +22,7 @@ Code citations in this entry were checked against commit `5a417bb55c4c32a1c7cc02
 | `kiro_cli` | `kiro-cli` | [kiro-cli.md](../kiro-cli.md) |
 | `kimi_cli` | `kimi` | [kimi-cli.md](../kimi-cli.md) |
 | `qwen_cli` | `qwen` | [qwen-cli.md](../qwen-cli.md) |
+| `gigachat_cli` | `gigachat` | [gigachat-cli.md](../gigachat-cli.md) |
 | `copilot_cli` | `copilot` | [copilot-cli.md](../copilot-cli.md) |
 | `opencode_cli` | `opencode` | [opencode-cli.md](../opencode-cli.md) |
 | `hermes` | `hermes` | [hermes.md](../hermes.md) |
@@ -131,7 +132,7 @@ Unit tests replay captured screens in `test/providers/fixtures/*_output.txt`.
   fails outside a repo checkout until you add `test/providers/fixtures/bin`
   ([mock-cli-provider.md](../mock-cli-provider.md#design)). It also writes no MCP
   config, so it can't test MCP delivery. The opening list in mock-cli-provider.md names 9
-  providers; there are 13.
+  providers; there are 14.
 
 ## claude_code
 
@@ -205,6 +206,15 @@ Unit tests replay captured screens in `test/providers/fixtures/*_output.txt`.
 - **On a loaded machine, a v3 start can outlast the client's wait.** With
   `provider_init_timeout` above about 90 s, `cao launch` reports a failure while the
   server goes on to start the agent ([kiro-cli.md](../kiro-cli.md#known-limitations)).
+
+## gigachat_cli
+
+The interactive pane runs a CAO bridge around the third-party CLI's headless JSON mode.
+The bridge publishes one atomic status and result snapshot per turn. The provider
+reads that snapshot for badges and last output, including after a CAO server restart
+if the pane is still alive. The bridge keeps recent conversation turns in memory and
+supports chat and native `/review`. This provider has no MCP transport, effort
+setting, or native session resume. See [GigaChat-Cli](../gigachat-cli.md).
 
 ## Other providers
 

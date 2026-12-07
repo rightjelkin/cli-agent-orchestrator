@@ -14,6 +14,7 @@ from cli_agent_orchestrator.providers.claude_code import ClaudeCodeProvider
 from cli_agent_orchestrator.providers.codex import CodexProvider
 from cli_agent_orchestrator.providers.copilot_cli import CopilotCliProvider
 from cli_agent_orchestrator.providers.cursor_cli import CursorCliProvider
+from cli_agent_orchestrator.providers.gigachat_cli import GigaChatCliProvider
 from cli_agent_orchestrator.providers.grok_cli import GrokCliProvider
 from cli_agent_orchestrator.providers.hermes import HermesProvider
 from cli_agent_orchestrator.providers.kimi_cli import (
@@ -48,6 +49,7 @@ class ProviderManager:
             ProviderType.COPILOT_CLI.value: CopilotCliProvider,
             ProviderType.KIMI_CLI.value: KimiCliProvider,
             ProviderType.QWEN_CLI.value: QwenCliProvider,
+            ProviderType.GIGACHAT_CLI.value: GigaChatCliProvider,
             ProviderType.OPENCODE_CLI.value: OpenCodeCliProvider,
             ProviderType.OMP.value: OmpProvider,
             ProviderType.HERMES.value: HermesProvider,
@@ -171,6 +173,15 @@ class ProviderManager:
                 )
                 if provider_variant is not None:
                     provider.restore_runtime_variant(provider_variant)
+            elif provider_type == ProviderType.GIGACHAT_CLI.value:
+                provider = GigaChatCliProvider(
+                    terminal_id,
+                    tmux_session,
+                    tmux_window,
+                    agent_profile,
+                    allowed_tools,
+                    model=model,
+                )
             elif provider_type == ProviderType.QWEN_CLI.value:
                 provider = QwenCliProvider(
                     terminal_id,

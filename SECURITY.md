@@ -670,6 +670,7 @@ CAO translates `allowedTools` into each provider's native restriction mechanism:
 | Grok Build CLI | Hard | `--permission-mode dontAsk` with `--allow`/`--deny` |
 | Kimi CLI | Soft | Security system prompt (no native mechanism) |
 | Qwen Code | Soft | Security system prompt (no native mechanism) |
+| GigaChat-Cli | None | Fixed read-only headless CLI; no configurable tool policy |
 | Codex | Soft | Security system prompt (no native mechanism) |
 | Antigravity CLI | Soft | Security system prompt (no native mechanism) |
 | OMP | Soft | Security system prompt (no native mechanism) |

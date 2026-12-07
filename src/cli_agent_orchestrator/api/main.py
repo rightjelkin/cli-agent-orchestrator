@@ -4209,6 +4209,7 @@ async def list_providers_endpoint(
         "hermes": "hermes",
         "kimi_cli": "kimi",
         "qwen_cli": "qwen",
+        "gigachat_cli": "gigachat",
         "copilot_cli": "copilot",
         "opencode_cli": "opencode",
         "cursor_cli": "agent",

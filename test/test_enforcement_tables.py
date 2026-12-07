@@ -23,6 +23,7 @@ DISPLAY_TO_PROVIDER = {
     "Grok Build CLI": "grok_cli",
     "Kimi CLI": "kimi_cli",
     "Qwen Code": "qwen_cli",
+    "GigaChat-Cli": "gigachat_cli",
     "Codex": "codex",
     "Antigravity CLI": "antigravity_cli",
     "OMP": "omp",
@@ -74,6 +75,7 @@ def test_every_registered_provider_has_an_enforcement_level():
 def test_no_enforcement_providers_are_the_documented_ones():
     assert {p for p, lvl in PROVIDER_ENFORCEMENT.items() if lvl == NONE} == {
         "hermes",
+        "gigachat_cli",
         "cursor_cli",
         "mock_cli",
     }

@@ -113,6 +113,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+gigachat = ["prompt-toolkit>=3.0.50,<4"]
 # Opt-in AG-UI run plane with stock wire dialect. The ag-ui-protocol SDK
 # provides RunAgentInput, EventEncoder, and the typed event models. When
 # absent the /agui/v1/run route returns 501 with an install hint.

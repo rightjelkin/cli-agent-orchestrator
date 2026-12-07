@@ -9,6 +9,7 @@ class ProviderType(str, Enum):
     CODEX = "codex"
     KIMI_CLI = "kimi_cli"
     QWEN_CLI = "qwen_cli"
+    GIGACHAT_CLI = "gigachat_cli"
     COPILOT_CLI = "copilot_cli"
     OPENCODE_CLI = "opencode_cli"
     HERMES = "hermes"

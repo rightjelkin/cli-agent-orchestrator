@@ -341,6 +341,7 @@ As described in [How Tool Restrictions Are Enforced](#how-tool-restrictions-are-
 | **Grok Build CLI** | Native (mapped families) | Restricted profiles use deny-by-default `--permission-mode dontAsk` with explicit native/MCP allows and defense-in-depth denies; native subagents are disabled |
 | **Kimi CLI** | Soft | Security system prompt only |
 | **Qwen Code** | Soft | Security system prompt only; tool calls auto-approved |
+| **GigaChat-Cli** | None | Fixed read-only headless CLI; no configurable tool policy |
 | **MiniMax Code** | Soft | Security bootstrap prompt only |
 | **OMP** | Soft | Security system prompt only |
 | **Codex** | Soft | Security system prompt only |

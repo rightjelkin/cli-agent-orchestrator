@@ -48,6 +48,7 @@ PROVIDER_ENFORCEMENT: Dict[str, str] = {
     "omp": PROMPT,
     "mcode": PROMPT,
     "hermes": NONE,  # launches --yolo --accept-hooks; restrict inside the Hermes profile
+    "gigachat_cli": NONE,  # fixed read-only headless mode, no configurable tool policy
     "cursor_cli": NONE,  # launches --force; allowedTools is not applied
     "mock_cli": NONE,
 }
